@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #F6EFE4;
+  color: #26221E;
+}
+
+/* Eyebrow label styling — small caps set in italic display face, the
+   recurring "typed label" motif used across sections */
+.eyebrow {
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #9C7C3E;
+}
+
+/* Thin gold rule used to divide/underline, echoing the rim of a paellera */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(198,161,91,0) 0%, #C6A15B 50%, rgba(198,161,91,0) 100%);
+}
+
+/* Wax-seal style monogram button accent */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  font-family: var(--font-fraunces);
+  font-style: italic;
+  color: #C6A15B;
+}
+
+/* Comanda (kitchen order ticket) card used in "Cómo pedir" */
+.comanda {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px dashed rgba(38, 34, 30, 0.18);
+}
+.comanda::before,
+.comanda::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #F6EFE4;
+  border-radius: 9999px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.comanda::before {
+  left: -7px;
+}
+.comanda::after {
+  right: -7px;
+}
+
+/* Custom focus ring for accessibility, brand colored */
+:focus-visible {
+  outline: 2px solid #C6A15B;
+  outline-offset: 3px;
+}
+
+/* Text balance for headings */
+.text-balance {
+  text-wrap: balance;
+}
